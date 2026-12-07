@@ -1,0 +1,197 @@
+{
+ "label": "separately implemented local validation",
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension/primary-rates.npy": "7caa115f050aa5163ddfdfa0e2c4b60bb51247919625d99d2adf3bfdfc6f0d78",
+  "results/extension/secondary-rates.npz": "f1f9f5a252c0465139202d04f602c26cbca0fe4d3317fe040beb8bd65b417a5a",
+  "results/extension/run.json": "f5230cf4be12442b5662b600b521b21a04a706dc77c1c2578c40855afc91392e",
+  "results/extension-summary.json": "6762cdf58b8c7bbd28b8e3c04ff58e25747eccf98cdaef94a42f23cb2101ad3b",
+  "PROTOCOL.md": "8db04f2c5e940e4a3c3979dfc0aa6ecb694c17ed797178a77fc231fa681a3a1f"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "seeds, draw counts, SNR points, bootstrap and margin match PROTOCOL.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "schemes and column order",
+   "ok": true,
+   "detail": "['ml', 'if_exact', 'if_lll', 'vblast2', 'mmse']"
+  },
+  {
+   "name": "primary shape 50,000 by 5",
+   "ok": true,
+   "detail": "(50000, 5)"
+  },
+  {
+   "name": "secondary has 11 SNR points of 10,000 by 5",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "all rates finite and non-negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity per draw: if_exact >= if_lll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity per draw: ml >= if_exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity per draw: ml >= vblast2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity per draw: vblast2 >= mmse",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity per draw: if_exact >= mmse (A = I is feasible)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "first 200 primary draws recomputed from seed 20261202 (ml, if_exact, vblast2, mmse)",
+   "ok": true,
+   "detail": "max abs difference 7e-13"
+  },
+  {
+   "name": "first 200 draws: if_lll <= recomputed if_exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary-rates.npy sha256 matches the hash taken at validation start",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D recomputed equals reported",
+   "ok": true,
+   "detail": "recomputed 0.007115, reported 0.007115"
+  },
+  {
+   "name": "exact and LLL 1 percent outage rates equal reported",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "draws count equals reported",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bootstrap interval recomputed equals reported",
+   "ok": true,
+   "detail": "recomputed [0.000000, 0.030949]"
+  },
+  {
+   "name": "verdict recomputed equals reported",
+   "ok": true,
+   "detail": "tie (hypothesis holds)"
+  },
+  {
+   "name": "mechanism counts equal reported",
+   "ok": true,
+   "detail": "{\"lll_worse_draws\": 4597, \"draws\": 50000, \"tail_draws\": 501, \"lll_worse_in_tail\": 4}"
+  },
+  {
+   "name": "discordant floor (at least 100 draws with LLL strictly below exact)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "secondary curves (11 SNR by 5 receivers by 3 measures) recomputed equal reported",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder the first 200 primary draws",
+   "rejected": true,
+   "failed_checks": [
+    "first 200 primary draws recomputed from seed 20261202 (ml, if_exact, vblast2, mmse)",
+    "first 200 draws: if_lll <= recomputed if_exact",
+    "primary-rates.npy sha256 matches the hash taken at validation start"
+   ]
+  },
+  {
+   "name": "lower one LLL rate at the 1 percent cut by 0.05",
+   "rejected": true,
+   "failed_checks": [
+    "primary-rates.npy sha256 matches the hash taken at validation start",
+    "D recomputed equals reported",
+    "exact and LLL 1 percent outage rates equal reported",
+    "mechanism counts equal reported"
+   ]
+  },
+  {
+   "name": "membership change: move draw 8 to the end",
+   "rejected": true,
+   "failed_checks": [
+    "first 200 primary draws recomputed from seed 20261202 (ml, if_exact, vblast2, mmse)",
+    "first 200 draws: if_lll <= recomputed if_exact",
+    "primary-rates.npy sha256 matches the hash taken at validation start"
+   ]
+  },
+  {
+   "name": "membership change: drop the last 10 draws",
+   "rejected": true,
+   "failed_checks": [
+    "primary shape 50,000 by 5",
+    "primary-rates.npy sha256 matches the hash taken at validation start",
+    "draws count equals reported",
+    "mechanism counts equal reported"
+   ]
+  },
+  {
+   "name": "label flip: swap the if_exact and if_lll columns",
+   "rejected": true,
+   "failed_checks": [
+    "identity per draw: if_exact >= if_lll",
+    "identity per draw: if_exact >= mmse (A = I is feasible)",
+    "first 200 primary draws recomputed from seed 20261202 (ml, if_exact, vblast2, mmse)",
+    "primary-rates.npy sha256 matches the hash taken at validation start",
+    "D recomputed equals reported",
+    "exact and LLL 1 percent outage rates equal reported",
+    "mechanism counts equal reported",
+    "discordant floor (at least 100 draws with LLL strictly below exact)"
+   ]
+  },
+  {
+   "name": "label flip: reported verdict changed to 'LLL loses'",
+   "rejected": true,
+   "failed_checks": [
+    "verdict recomputed equals reported"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.007114768712255248,
+  "if_exact_1pct": 6.215309326623361,
+  "if_lll_1pct": 6.2081945579111055,
+  "ci95": [
+   0.0,
+   0.03094868373007974
+  ],
+  "verdict": "tie (hypothesis holds)",
+  "mechanism": {
+   "lll_worse_draws": 4597,
+   "draws": 50000,
+   "tail_draws": 501,
+   "lll_worse_in_tail": 4
+  }
+ },
+ "scope": "2 by 2 complex Rayleigh, primary 20 dB and secondary 0 to 20 dB; per-draw rates recomputed for the first 200 of 50,000 primary draws; LLL rates checked only against the exact bound, not re-derived"
+}

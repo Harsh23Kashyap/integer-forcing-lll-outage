@@ -1,0 +1,49 @@
+{
+  "paper": {
+    "title": "Integer-Forcing Linear Receivers",
+    "version": "arXiv 1003.5966v4",
+    "url": "https://arxiv.org/abs/1003.5966v4",
+    "pdf_sha256": "ebdfbceaeecd305f1e462e1aac4896c28c4c9bce0706b2b697cf5b214f07778b"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "I Introduction",
+    "II Problem Statement",
+    "III Conventional Receiver Architectures (A Joint ML, B Conventional Linear Receivers, C Successive Interference Cancellation)",
+    "IV Proposed Receiver Architecture (A to G)",
+    "VI Performance for Slow Fading Channels (A Model and Definitions, B Rate Allocation, C Outage Behavior, D Diversity-Multiplexing Tradeoff, E Discussion)",
+    "VIII Concluding Remarks and Extensions"
+  ],
+  "pages_total": 26,
+  "pages_read": 15,
+  "pages_skimmed": 11,
+  "pages_read_list": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 18],
+  "pages_skimmed_list": [11, 16, 17, 19, 20, 21, 22, 23, 24, 25, 26],
+  "figures_total": 15,
+  "figures_inspected": [
+    "Fig. 7: 1 percent outage rate, 2x2 complex Rayleigh (inspected as a rendered page image)",
+    "Fig. 8: 5 percent outage rate, 2x2 complex Rayleigh (inspected as a rendered page image)",
+    "Fig. 9: outage probability at target sum rate 6, 2x2 complex Rayleigh (inspected as a rendered page image)",
+    "Fig. 10: DMT for 4x4 complex Rayleigh (seen on page 14 image region and caption only)"
+  ],
+  "code": {
+    "repo": "none released for this paper",
+    "commit": "",
+    "license": "",
+    "files_read": []
+  },
+  "excluded": [
+    {"path": "Section V Fixed Channel Matrices (page 11 and part of 12)", "reason": "skimmed; not part of the reproduced outage result"},
+    {"path": "Section VII Oblivious Interference Mitigation (pages 15 to 17)", "reason": "skimmed; interference model is a separate result"},
+    {"path": "Appendix B V-BLAST IV comparison (page 19, Figs. 13 and 14)", "reason": "text read, figures not inspected; extra baseline outside the main Figs. 7 to 9"},
+    {"path": "Appendices C and D proofs and references (pages 19 to 26)", "reason": "skimmed; proofs of DMT and GDoF theorems are not simulated"}
+  ],
+  "open_questions": [
+    "Number of Monte Carlo channel draws per SNR point for Figs. 7 to 9 is not stated.",
+    "How A was found for the figures (exhaustive search within the Corollary 2 bound, or LLL) is not stated.",
+    "SNR normalization when mapping the complex channel to its real representation is not spelled out (unit-variance complex entries give variance 1/2 per real part).",
+    "Rates are plotted in bits per complex symbol; log base 2 is assumed from the rate definition R_TX = (k/n) log2 p.",
+    "V-BLAST III outage needs an optimization over per-stream rate splits; the paper does not say how this minimization was carried out."
+  ]
+}

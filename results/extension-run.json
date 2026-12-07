@@ -1,0 +1,20 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- <receipt wrapper: prt.integrity.run_with_receipt> ./environment/.venv/bin/python ./scripts/run_extension.py; then the same for ./scripts/analyze.py",
+ "started": "2026-12-02T05:25:46+0530",
+ "finished": "2026-12-02T05:33:16+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/primary-rates.npy",
+  "results/extension/secondary-rates.npz",
+  "results/extension/run.json",
+  "results/extension/progress.jsonl",
+  "results/extension-summary.json",
+  "results/receipts/extension-run.json.gz",
+  "results/receipts/extension-analyze.json.gz",
+  "results/logs/extension-run.log",
+  "results/logs/extension-analyze.log"
+ ],
+ "receipts": 2,
+ "notes": "started includes time queued for the heavy lock; run_extension.py took 145.3 s and analyze.py 12.0 s once running"
+}

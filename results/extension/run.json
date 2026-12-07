@@ -1,0 +1,33 @@
+{
+ "label": "actual local execution",
+ "schemes": [
+  "ml",
+  "if_exact",
+  "if_lll",
+  "vblast2",
+  "mmse"
+ ],
+ "primary": {
+  "seed": 20261202,
+  "draws": 50000,
+  "snr_db": 20
+ },
+ "secondary": {
+  "seed": 20261203,
+  "draws": 10000,
+  "snr_db": [
+   0,
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20
+  ]
+ },
+ "seconds": 145.0
+}

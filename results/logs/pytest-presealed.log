@@ -1,0 +1,103 @@
+.F.....F                                                                 [100%]
+=================================== FAILURES ===================================
+_________________________ test_rate_ordering_per_draw __________________________
+
+    def test_rate_ordering_per_draw():
+        rng = np.random.default_rng(4321)
+        for snr in (1.0, 10.0, 100.0):
+            for _ in range(20):
+>               r = ifsim.all_rates(ifsim.real_channel(rng, 2, 2), snr)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ifsim.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/ifsim.py:197: in all_rates
+    "if_exact": rate_if_exact(G, m, radius2),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = array([[ 2.03847089e-01, -1.52241069e-01, -4.72707156e-17,
+        -3.05187677e-01],
+       [-1.52241069e-01,  5.78075...89e-01,
+        -1.52241069e-01],
+       [-3.05187677e-01,  2.50709954e-15, -1.52241069e-01,
+         5.78075262e-01]])
+m = 4, radius2 = 0.0498324335101836
+
+    def rate_if_exact(G, m, radius2):
+        """Exact integer-forcing rate: the m-th successive minimum of the lattice.
+    
+        radius2 must be an upper bound on it (the LLL basis maximum is one). Taking enumerated
+        vectors in increasing norm and keeping each that raises the rank attains the successive
+        minima (the independent sets of vectors form a matroid).
+        """
+        pts = _enumerate(G, radius2)
+        chosen = []
+        q = []
+        for p, vec in pts:
+            trial = chosen + [vec]
+            if np.linalg.matrix_rank(np.array(trial, dtype=float)) == len(trial):
+                chosen.append(vec)
+                q.append(p)
+                if len(chosen) == m:
+                    break
+        if len(chosen) < m:
+>           raise RuntimeError("enumeration radius below the m-th successive minimum")
+E           RuntimeError: enumeration radius below the m-th successive minimum
+
+src/ifsim.py:185: RuntimeError
+________________________ test_runner_and_analysis_small ________________________
+
+tmp_path = PosixPath('<tmpdir>/pytest-of-<user>/pytest-544/test_runner_and_analysis_small0')
+
+    def test_runner_and_analysis_small(tmp_path):
+>       run_extension.main(pkg=str(tmp_path), primary={"seed": 1, "draws": 200, "snr_db": 20},
+                           secondary={"seed": 2, "draws": 100, "snr_db": [0, 20]}, check_seal=False)
+
+tests/test_ifsim.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/run_extension.py:55: in main
+    sec[str(snr_db)] = draw_rates(secondary["seed"] + snr_db, secondary["draws"], snr_db, progress)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/run_extension.py:30: in draw_rates
+    r = ifsim.all_rates(ifsim.real_channel(rng, 2, 2), snr)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/ifsim.py:197: in all_rates
+    "if_exact": rate_if_exact(G, m, radius2),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = array([[ 6.38455143e-03, -6.87902598e-04,  1.68477539e-19,
+        -6.38153401e-03],
+       [-6.87902598e-04,  2.28707...43e-03,
+        -6.87902598e-04],
+       [-6.38153401e-03, -1.16667147e-18, -6.87902598e-04,
+         2.28707687e-02]])
+m = 4, radius2 = 0.016492252091586918
+
+    def rate_if_exact(G, m, radius2):
+        """Exact integer-forcing rate: the m-th successive minimum of the lattice.
+    
+        radius2 must be an upper bound on it (the LLL basis maximum is one). Taking enumerated
+        vectors in increasing norm and keeping each that raises the rank attains the successive
+        minima (the independent sets of vectors form a matroid).
+        """
+        pts = _enumerate(G, radius2)
+        chosen = []
+        q = []
+        for p, vec in pts:
+            trial = chosen + [vec]
+            if np.linalg.matrix_rank(np.array(trial, dtype=float)) == len(trial):
+                chosen.append(vec)
+                q.append(p)
+                if len(chosen) == m:
+                    break
+        if len(chosen) < m:
+>           raise RuntimeError("enumeration radius below the m-th successive minimum")
+E           RuntimeError: enumeration radius below the m-th successive minimum
+
+src/ifsim.py:185: RuntimeError
+=========================== short test summary info ============================
+FAILED tests/test_ifsim.py::test_rate_ordering_per_draw - RuntimeError: enume...
+FAILED tests/test_ifsim.py::test_runner_and_analysis_small - RuntimeError: en...
+2 failed, 6 passed in 0.84s

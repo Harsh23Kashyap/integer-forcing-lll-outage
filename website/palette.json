@@ -1,0 +1,17 @@
+{"pairs": [
+ {"name": "light text", "fg": "#1d2a20", "bg": "#f4f6ee", "kind": "text"},
+ {"name": "light muted text", "fg": "#4a5a4e", "bg": "#f4f6ee", "kind": "text"},
+ {"name": "light accent text", "fg": "#003c0f", "bg": "#f4f6ee", "kind": "text"},
+ {"name": "light accent on panel", "fg": "#003c0f", "bg": "#e8ede0", "kind": "text"},
+ {"name": "light text on panel", "fg": "#1d2a20", "bg": "#e8ede0", "kind": "text"},
+ {"name": "light muted on panel", "fg": "#4a5a4e", "bg": "#e8ede0", "kind": "text"},
+ {"name": "light chart dot line", "fg": "#4a5a4e", "bg": "#f4f6ee", "kind": "ui"},
+ {"name": "light control border", "fg": "#4a5a4e", "bg": "#f4f6ee", "kind": "ui"},
+ {"name": "dark text", "fg": "#e4ebe2", "bg": "#121a14", "kind": "text"},
+ {"name": "dark muted text", "fg": "#a9b8ab", "bg": "#121a14", "kind": "text"},
+ {"name": "dark accent text", "fg": "#8fd1a2", "bg": "#121a14", "kind": "text"},
+ {"name": "dark accent on panel", "fg": "#8fd1a2", "bg": "#1b261e", "kind": "text"},
+ {"name": "dark text on panel", "fg": "#e4ebe2", "bg": "#1b261e", "kind": "text"},
+ {"name": "dark muted on panel", "fg": "#a9b8ab", "bg": "#1b261e", "kind": "text"},
+ {"name": "dark chart dot line", "fg": "#a9b8ab", "bg": "#121a14", "kind": "ui"}
+]}

@@ -1,0 +1,42 @@
+{
+ "label": "authored diagnostic",
+ "seed": 11,
+ "draws": 5000,
+ "snr_db": 20,
+ "exact_minus_lll_1pct": {
+  "value": 0.005219966565030987,
+  "ci95": [
+   -2.6645352591003757e-15,
+   0.1143946765627473
+  ],
+  "half_width": 0.05719733828137498,
+  "projected_half_width_at_50000": 0.018087386506828576
+ },
+ "ml_minus_if_exact_1pct": {
+  "value": 0.6909400599367563,
+  "ci95": [
+   0.4355800658170325,
+   1.0093585947484678
+  ]
+ },
+ "if_exact_minus_vblast2_1pct": {
+  "value": 1.367398169516707,
+  "ci95": [
+   1.0378713509142625,
+   1.8443446845261273
+  ]
+ },
+ "mechanism": {
+  "lll_worse_draws": 469,
+  "draws": 5000,
+  "tail_draws": 51,
+  "lll_worse_in_tail": 2
+ },
+ "outage_rate_1pct": {
+  "ml": 6.6711538130092105,
+  "if_exact": 5.980213753072454,
+  "if_lll": 5.974993786507423,
+  "vblast2": 4.612815583555747,
+  "mmse": 1.918353226229892
+ }
+}

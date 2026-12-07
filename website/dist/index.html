@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Integer-forcing receivers: does the LLL shortcut cost outage rate?</title>
+  <meta name="description" content="A check of integer-forcing linear receivers on 2 by 2 Rayleigh channels: the exact integer matrix against the LLL choice, with a receiver bench.">
+  <script type="module" crossorigin src="/integer-forcing-lll-outage/assets/main-DDoMisq6.js"></script>
+  <link rel="stylesheet" crossorigin href="/integer-forcing-lll-outage/assets/main-DXWme4wL.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">Independent study of an information theory paper</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The file may be missing or the connection dropped. Try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="lead" aria-labelledby="q">
+        <div class="lead-paper">
+          <h1 id="q">Does picking the integer matrix with LLL cost integer-forcing receivers any outage rate?</h1>
+          <p>Integer-forcing linear receivers, by Zhan, Nazer, Erez and Gastpar (IEEE Transactions on Information Theory, 2014), decode integer combinations of the transmitted streams instead of the streams themselves. On 2 by 2 Rayleigh channels the paper's Fig. 7 shows this receiver close to joint ML decoding and well above V-BLAST II and linear MMSE. The paper does not say how it searched for the integer matrix. We asked whether the fast LLL search gives anything up against the exact search.</p>
+        </div>
+        <div class="lead-answer">
+          <h2>Answer at 20 dB, 2 by 2, 50,000 draws</h2>
+          <p class="answer" data-claim="C2"></p>
+          <p data-claim="C3"></p>
+          <h3>Control: exact integer-forcing on the same draws</h3>
+          <p data-claim="C1"></p>
+          <p><a class="action" href="#bench">Compare receivers on the bench</a></p>
+        </div>
+      </section>
+
+      <section aria-labelledby="paper-h">
+        <h2 id="paper-h">The paper</h2>
+        <div class="prose">
+          <h3>What it set out to do</h3>
+          <p>Linear receivers such as MMSE are cheap but lose badly when the channel matrix is poorly conditioned. Joint ML decoding does not lose, but its cost grows with the number of streams. The paper proposes a receiver between the two: each antenna's filter aims at an integer combination of the transmitted lattice codewords, which a lattice decoder can still decode, and the receiver then solves the integer system for the messages.</p>
+          <h3>Method in plain terms</h3>
+          <p>The rate depends on which full-rank integer matrix the receiver targets. Theorem 4 gives the rate in closed form: it is set by the worst row of that matrix under a quadratic form built from the channel and the SNR. Choosing the best matrix is a shortest-vectors problem on a lattice. The exact answer is the set of successive minima; LLL lattice reduction is the polynomial-time approximation the paper names.</p>
+          <h3>What we reproduced: 2 by 2 Rayleigh, 20 dB, 5,000 draws</h3>
+          <p>No code was released, so we wrote the paper's closed-form rates for joint ML, integer-forcing, V-BLAST II and linear MMSE in NumPy and recomputed Fig. 7. The receiver order matched. How close we came:</p>
+          <p data-claim="C8"></p>
+        </div>
+      </section>
+
+      <section aria-labelledby="ours-h">
+        <h2 id="ours-h">Our study</h2>
+        <div class="prose">
+          <h3>Extension: exact against LLL integer-forcing, 2 by 2, 20 dB, 50,000 draws</h3>
+          <p>We fixed the question, the margin and the analysis in a sealed protocol before the run, then computed both integer matrices on every draw.</p>
+          <ul class="claims">
+            <li data-claim="C1"></li>
+            <li data-claim="C2"></li>
+            <li data-claim="C3"></li>
+          </ul>
+          <h3>Why the gap is small: where LLL loses, 2 by 2, 20 dB, 50,000 draws</h3>
+          <p data-claim="C4"></p>
+          <h3>Checks on the extension run</h3>
+          <ul class="claims">
+            <li data-claim="C6"></li>
+            <li data-claim="C7"></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="bench" aria-labelledby="bench-h" tabindex="-1">
+        <h2 id="bench-h">Receiver bench: 2 by 2 Rayleigh, 20 dB, 10,000 draws</h2>
+        <p class="prose" data-claim="C5"></p>
+        <p class="prose">Pick two receivers. The ruler shows where each one's 1 percent outage rate falls; the panels show how each receiver works and which result file holds its number. Export saves the comparison with its provenance.</p>
+        <div class="bench">
+          <fieldset class="pick">
+            <legend>Receiver A</legend>
+            <div id="pick-a" class="choices"></div>
+          </fieldset>
+          <fieldset class="pick">
+            <legend>Receiver B</legend>
+            <div id="pick-b" class="choices"></div>
+          </fieldset>
+        </div>
+        <figure class="ruler-fig">
+          <div class="scroll-region" role="region" aria-label="Rate ruler" tabindex="0">
+            <svg id="ruler" viewBox="0 0 720 210" role="img" aria-labelledby="ruler-title ruler-desc">
+              <title id="ruler-title">One percent outage rate at 20 dB for five receivers</title>
+              <desc id="ruler-desc">One row per receiver with a dot on a shared axis of bits per complex channel use; the two chosen receivers are filled.</desc>
+            </svg>
+          </div>
+          <figcaption>1 percent outage rate in bits per complex channel use, 10,000 draws at 20 dB. Gridlines mark whole bits.</figcaption>
+        </figure>
+        <div class="play-row">
+          <button id="play" type="button">Play along the ruler</button>
+          <button id="pause" type="button">Pause</button>
+          <span id="playstate" aria-live="polite">stopped</span>
+        </div>
+        <div class="compare" id="compare" aria-live="polite"></div>
+        <p><button id="export" type="button">Export this comparison</button></p>
+        <p class="note">The export is a JSON file with the package version, the data sha256 and the claim id. tools/check_export.py in the repository checks it against the saved data.</p>
+      </section>
+
+      <section aria-labelledby="more-h">
+        <h2 id="more-h">Details</h2>
+        <details>
+          <summary>Methods and limits</summary>
+          <div class="prose">
+            <p>One setting only: 2 by 2 complex channels with i.i.d. Rayleigh entries, real-valued integer matrices, and rates from the paper's closed forms rather than simulated codes. The LLL parameter was fixed at the usual value and not varied. The validator checks LLL rates only against the exact bound; it does not re-derive them.</p>
+            <p data-claim="C9"></p>
+          </div>
+        </details>
+        <details>
+          <summary>Evidence behind each number</summary>
+          <ul id="evidence" class="evidence"></ul>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <div class="prose">
+            <p>Paper: J. Zhan, B. Nazer, U. Erez, M. Gastpar, Integer-Forcing Linear Receivers, IEEE Transactions on Information Theory, December 2014; preprint at <a href="https://arxiv.org/abs/1003.5966">arxiv.org/abs/1003.5966</a>. Read only; no text or figure is copied here.</p>
+            <p>Code: our own NumPy implementation from the paper's equations; no upstream code exists. Data: synthetic channel draws, no dataset license.</p>
+            <p>Design review used the unslop signs by Damir Sokolovsky, CC BY 4.0.</p>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Integer-Forcing Linear Receivers (Zhan, Nazer, Erez, Gastpar); not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/integer-forcing-lll-outage">Source and supplied research evidence</a></p></body>
+</html>

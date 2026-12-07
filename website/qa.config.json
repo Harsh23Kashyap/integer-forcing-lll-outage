@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["integer-forcing-bench"],
+  "steps": [
+    {"name": "choose joint ML as receiver A", "actions": [{"click": "[data-receiver=a-ml]"}], "expect": [{"text": ["#compare", "Receiver A: Joint ML"]}, {"text": ["#compare", "6.72"]}]},
+    {"name": "choose linear MMSE as receiver B", "actions": [{"click": "[data-receiver=b-mmse]"}], "expect": [{"text": ["#verdict", "Joint ML sits above Linear MMSE"]}]},
+    {"name": "open evidence", "actions": [{"click": "details:nth-of-type(2) summary"}], "expect": [{"visible": "#evidence li"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

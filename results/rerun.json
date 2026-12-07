@@ -1,0 +1,51 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked environment (environment/.venv from uv.lock, numpy 2.3.5), no new build; PYTHONDONTWRITEBYTECODE=1, python -B and PYTHONPYCACHEPREFIX set to an empty temp dir so existing __pycache__ is not read; fresh output directory results/rerun/",
+ "commands": [
+  "cd ../../toolkit && python3 -m prt heavy -- env PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=<empty temp dir> <pkg>/environment/.venv/bin/python -B <pkg>/scripts/rerun_clean.py"
+ ],
+ "methods_rerun": [
+  "ml",
+  "if_exact",
+  "if_lll",
+  "vblast2",
+  "mmse"
+ ],
+ "compared": [
+  "extension/primary-rates.npy (all 50,000 by 5 per-draw rates)",
+  "extension/secondary-rates.npz[0]",
+  "extension/secondary-rates.npz[2]",
+  "extension/secondary-rates.npz[4]",
+  "extension/secondary-rates.npz[6]",
+  "extension/secondary-rates.npz[8]",
+  "extension/secondary-rates.npz[10]",
+  "extension/secondary-rates.npz[12]",
+  "extension/secondary-rates.npz[14]",
+  "extension/secondary-rates.npz[16]",
+  "extension/secondary-rates.npz[18]",
+  "extension/secondary-rates.npz[20]",
+  "extension-summary.json:primary.value",
+  "extension-summary.json:primary.ci95",
+  "extension-summary.json:primary.verdict",
+  "extension-summary.json:primary.if_exact",
+  "extension-summary.json:primary.if_lll",
+  "extension-summary.json:primary.draws",
+  "extension-summary.json:primary.bootstrap",
+  "extension-summary.json:mechanism",
+  "extension-summary.json:secondary"
+ ],
+ "excluded_fields": [
+  "timings (run.json seconds)"
+ ],
+ "tolerances": {
+  "per-draw rates": "absolute 1e-09",
+  "D, interval, verdict, mechanism, secondary": "exact"
+ },
+ "hashes": {
+  "original primary-rates.npy": "7caa115f050aa5163ddfdfa0e2c4b60bb51247919625d99d2adf3bfdfc6f0d78",
+  "rerun primary-rates.npy": "7caa115f050aa5163ddfdfa0e2c4b60bb51247919625d99d2adf3bfdfc6f0d78"
+ },
+ "seconds": 242.3,
+ "matched": true,
+ "differences": []
+}
